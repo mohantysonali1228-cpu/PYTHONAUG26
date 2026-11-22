@@ -140,3 +140,193 @@ class Electricalcar (Vehicle):
         print("Electrical vehicle start...")
 
 
+
+# Classes and Objects
+class Car:    
+	brand = "Toyota"
+	color = "Black"    
+	price = 1500000
+	
+# Creating objects
+
+car1 = Car()
+car2 = Car()
+print(car1.brand)
+print(car1.color)
+print(car1.price)
+print(car2.brand)
+
+# Another example
+
+class Laptop:
+    brand = "Dell"
+    ram = "16GB"
+    price = 60000
+
+laptop1 = Laptop()
+
+print(laptop1.brand)
+print(laptop1.ram)
+print(laptop1.price)
+
+# Methods
+class Car:
+    brand = "BMW"
+    def start(self):
+            print("Car is starting")
+    def stop(self):
+            print("Car is stopping")
+
+c1 = Car()
+c1.start()
+c1.stop()
+
+# Example 2: Restaurant
+class Restaurant:
+
+    def order_food(self):
+        print("Food ordered successfully")
+
+    def prepare_food(self):
+        print("Preparing food")
+
+    def serve_food(self):
+        print("Food served")
+
+
+r1 = Restaurant()
+
+r1.order_food()
+r1.prepare_food()
+r1.serve_food()
+
+
+class Laptop:
+
+    brand = "HP"
+
+    def display(self):
+        print("Laptop Brand:", self.brand)
+
+
+l1 = Laptop()
+l1.display()
+
+#  Constructor
+class Product:
+
+    def __init__(self):
+        print("Product object created")
+
+
+p1 = Product()
+p2 = Product()
+
+# Constructor with Parameters
+class Product:
+
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+
+    def display(self):
+        print("Product:", self.name)
+        print("Price:", self.price)
+
+
+p1 = Product("Keyboard", 1500)
+p2 = Product("Mouse", 800)
+
+p1.display()
+p2.display()
+
+
+# Constructor with Default Parameters
+class Course:
+
+    def __init__(self, course_name, duration=3):
+        self.course_name = course_name
+        self.duration = duration
+
+    def display(self):
+        print("Course:", self.course_name)
+        print("Duration:", self.duration, "months")
+
+
+c1 = Course("Python", 6)
+c2 = Course("Django")
+
+c1.display()
+c2.display()
+
+class Demo:
+
+    def __init__(self):
+        print("First constructor")
+
+    def __init__(self):
+        print("Second constructor")
+
+
+d1 = Demo()
+
+# Calculator
+
+class Calculator:
+
+    def __init__(self, a, b):
+        self.a = a
+        self.b = b
+
+    def add(self):
+        print("Addition:", self.a + self.b)
+
+    def subtract(self):
+        print("Subtraction:", self.a - self.b)
+
+    def multiply(self):
+        print("Multiplication:", self.a * self.b)
+
+    def divide(self):
+        if self.b != 0:
+            print("Division:", self.a / self.b)
+        else:
+            print("Cannot divide by zero")
+
+
+calc = Calculator(50, 10)
+
+calc.add()
+calc.subtract()
+calc.multiply()
+calc.divide()
+
+
+# Bank Account
+class BankAccount:
+
+    def __init__(self, holder_name, balance):
+        self.holder_name = holder_name
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+        print("Deposited:", amount)
+
+    def withdraw(self, amount):
+        if amount <= self.balance:
+            self.balance -= amount
+            print("Withdrawn:", amount)
+        else:
+            print("Insufficient balance")
+
+    def display_balance(self):
+        print("Account Holder:", self.holder_name)
+        print("Available Balance:", self.balance)
+
+
+account1 = BankAccount("Rahul", 5000)
+
+account1.deposit(2000)
+account1.withdraw(1000)
+account1.display_balance()
