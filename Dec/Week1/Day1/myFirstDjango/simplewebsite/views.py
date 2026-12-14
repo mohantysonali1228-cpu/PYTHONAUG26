@@ -4,10 +4,10 @@ from django.http import HttpResponse,JsonResponse
 def home(request):
     # return HttpResponse("this is home page")
 
-    # data = {
-    #     "name":"home page"
-    #     "desc" : "home desc"
-    # }
+#    data={
+#     "name":"this is home page"
+#     "descs":"home page"
+#    }
     # return JsonResponse(data)
 
    return render (request,"home.html")
