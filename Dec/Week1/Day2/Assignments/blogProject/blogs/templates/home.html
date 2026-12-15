@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Blog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<nav class="bg-gray-900 text-white p-5 flex justify-between">
+    <h2 class="text-2xl font-bold">MyBlog</h2>
+    <div class="space-x-6">
+        <a href="/" class="hover:text-yellow-400">Home</a>
+        <a href="/blogs/" class="hover:text-yellow-400">Blogs</a>
+    </div>
+</nav>
+
+<section class="text-center py-16 bg-blue-600 text-white">
+    <h1 class="text-4xl font-bold mb-4">
+        Welcome to Our Blog
+    </h1>
+    <p class="text-lg">
+        Explore programming, technology and web development.
+    </p>
+    <a href="/blogs/" class="inline-block mt-6 bg-white text-blue-600 px-6 py-3 rounded-lg font-bold hover:bg-gray-200">
+        Explore Blogs
+    </a>
+</section>
+
+<h2 class="text-3xl font-bold text-center mt-10">
+    Latest Blog Posts
+</h2>
+
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 p-8">
+
+{% for blog in blogs %}
+
+<div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition">
+
+    <img src="{{ blog.image }}" class="w-full h-52 object-cover">
+
+    <div class="p-5">
+        <span class="text-sm text-blue-600 font-semibold">
+            {{ blog.category }}
+        </span>
+
+        <h2 class="text-xl font-bold mt-2">
+            {{ blog.title }}
+        </h2>
+
+        <p class="text-gray-500 mt-2">
+            By {{ blog.author }}
+        </p>
+
+        <a href="{% url 'blog_detail' blog.id %}"
+           class="inline-block mt-5 bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700">
+            Read More
+        </a>
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<footer class="bg-gray-900 text-white text-center p-5">
+    <p>© 2026 MyBlog. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
