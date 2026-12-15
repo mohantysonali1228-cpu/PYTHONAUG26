@@ -58,12 +58,10 @@ def products(request):
     return render(request, 'products.html',{'data':productsData})
 
 
-def productDetails(request,product_id):
-
+def productDetails(request, product_id):
     for product in productsData:
         if product['id'] == product_id:
-            print(product)
-    print(product_id)
-    return render(request, 'productDetails.html',{
-        'data' : product
-    })
+            return render(request, "productDetails.html",
+            {
+                'data': product
+            }) 
