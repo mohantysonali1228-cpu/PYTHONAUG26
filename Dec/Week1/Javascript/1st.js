@@ -7,7 +7,6 @@
 
 
 let a=29
-b=56
 // a=45    redeclare hueni
 // console.log(a)
 
@@ -16,7 +15,7 @@ b=56
 // console.log(a)
 
 a=null
-console.log(typeof(b))
+console.log(typeof(a))
 
 // truthy values
 // Value	    Result
@@ -42,5 +41,7 @@ console.log(typeof(b))
 
 a="1234567"
 console.log(typeof(a))
-b=Number(a)
-console.log(typeof(b))
+// b=Number(a)
+// console.log(typeof(b))
+
+
