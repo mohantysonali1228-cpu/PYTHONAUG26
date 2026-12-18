@@ -1,5 +1,7 @@
 // console.log("hello world")
 
+const { CloudSnow } = require("lucide-react");
+
 // var a=12
 // var a=34   redeclare assign and intialization
 // var a = 39
@@ -39,9 +41,69 @@ console.log(typeof(a))
 // undefined 	Falsy
 // NaN
 
-a="1234567"
-console.log(typeof(a))
-// b=Number(a)
-// console.log(typeof(b))
+// a="1234567"
+// console.log(typeof(a))
+// // b=Number(a)
+// // console.log(typeof(b))
 
 
+// a= false
+// b=false
+//  c= a|b
+
+
+
+// Trenary operator
+//   let age=18
+//   let a= age>18? "":""
+
+    // nullish operator
+// let name = null;
+
+// // let result = name ?? "Sonali";   null and undefined
+
+// console.log(result);
+ 
+// optional chaining
+let detailes ={
+    name:"sonali",
+    address:{city:"bbsr"}
+}
+console.log(detailes.address?.city);
+console.log(detailes.address?.phone);
+
+// rest operator spread operator(...)
+
+function add(...numbers) {
+    console.log(numbers);
+}
+
+add(10, 20, 30, 40);
+
+let arr1 = [10, 20, 30];
+
+let arr2 = [...arr1, 40, 50];
+
+console.log(arr2);
+
+let obj1 = {
+    name: "Sonali",
+    age: 22
+};
+
+let obj2 = {
+    
+    course: "MCA",
+    college: "GITAM"
+};
+let obj3={...obj1,...obj2,city:"bbsr"}
+
+console.log(obj3);
+
+
+function a(c,v,...b){
+    console.log(b)
+    console.log(c)
+    console.log(b)
+}
+a(1,2,3,4)
