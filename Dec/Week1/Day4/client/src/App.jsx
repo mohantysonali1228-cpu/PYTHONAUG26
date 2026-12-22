@@ -27,7 +27,13 @@ function App() {
       const res = await axios.post(posturl,payload)
 
       console.log(res.data);
-      
+      setName("")
+      setAge("")
+      setSalary("")
+      setCity("")
+      setGender("")
+
+
 
     } catch (err) {
       console.log(err);
@@ -41,21 +47,25 @@ function App() {
       <div>
         <input
           type="text"
+          value={name}
           placeholder="Enter Emp name"
           onChange={(e) => setName(e.target.value)}
         />
         <input
           type="number"
+          value={age}
           placeholder="Enter Emp Age"
           onChange={(e) => setAge(e.target.value)}
         />
         <input
           type="number"
+          value={salary}
           placeholder="Enter Emp Salary"
           onChange={(e) => setSalary(e.target.value)}
         />
         <input
           type="text"
+          value={city}
           placeholder="Enter Emp City"
           onChange={(e) => setCity(e.target.value)}
         />
