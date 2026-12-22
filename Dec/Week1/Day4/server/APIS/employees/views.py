@@ -83,3 +83,59 @@ def employee_api(request):
             "status": False,
             "errors": serializer.errors
         }, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['PUT'])
+def edit_employee(request, id):
+
+    try:
+        emp = Employee.objects.get(id=id)
+
+    except Employee.DoesNotExist:
+        return Response({
+            'status': False,
+            'message': 'Employee not found'
+        }, status=status.HTTP_404_NOT_FOUND)
+
+    ser_res = EmployeeSerializer(
+        emp,
+        data=request.data,
+        partial=True
+    )
+
+    if ser_res.is_valid():
+
+        ser_res.save()
+
+        return Response({
+            'status': True,
+            'message': 'Employee updated successfully',
+            'data': ser_res.data
+        }, status=status.HTTP_200_OK)
+
+    return Response({
+        'status': False,
+        'message': 'Invalid data',
+        'errors': ser_res.errors
+    }, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['DELETE'])
+def delete_employee(request, id):
+
+    try:
+        emp = Employee.objects.get(id=id)
+
+    except Employee.DoesNotExist:
+        return Response({
+            'status': False,
+            'message': 'Employee not found'
+        }, status=status.HTTP_404_NOT_FOUND)
+
+    emp.delete()
+
+    return Response({
+        'status': True,
+        'message': 'Employee deleted successfully'
+    }, status=status.HTTP_200_OK)
+

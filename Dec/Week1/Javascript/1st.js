@@ -164,49 +164,128 @@ switch(A){
 //     console.log("Zero");
 // }
 
-let num=5
-if (num>0){
-    console.log("positive");
-}
-else if(num<0){
-    console.log("negative");
-}
-else{
-    console.log("zero");
-}
+// let num=5
+// if (num>0){
+//     console.log("positive");
+// }
+// else if(num<0){
+//     console.log("negative");
+// }
+// else{
+//     console.log("zero");
+// }
 
-let a=null
-let b=null
-c=a
-d=b
-if(a=b){
-    console.log("both are equal");
-}
-else if(a<b){
-    console.log("a is greater than b");
-}
-else{
-    console.log("a is less than b");
-}
+
+// {
+//     let a = 6;
+//     let b = null;
+
+//     let c = a ?? 1;
+//     let d = b ?? 1;
+
+//     if (c == d) {
+//         console.log("both are equal");
+//     }
+//     else if (c > d) {
+//         console.log("a is greater than b");
+//     }
+//     else if (c < d) {
+//         console.log("a is greater than b");
+//     }
+//     else {
+//         console.log("a is less than b");
+//     }
+// }
+
+
+// let a=5
+// for(i=1,i<=5;i++)
+// {
+// console.log(i)
+// }
+// {
+// let a=1;
+
+// while (a<=5) {
+// console.log(a);
+// a++;
+// }
+
+// }
+
+
+// {
+// let i=1;
+
+// do {
+// console.log(i);
+// i++;
+// }while (i<=5);
+// }
+
+
+// nested loop
+// for (let i = 1; i <= 5; i++) {
+
+//     for (let j = 1; j <= 5; j++) {
+//         console.log(i, j);
+//     }
+    
+
+// }
+// for (let i = 1; i <= 5; i++) {
+
+//     if (i == 3) {
+//         break;
+//     }
+
+//     console.log(i);
+// }
+
+// for (let i = 1; i <= 5; i++) {
+
+//     if (i == 3) {
+//         continue;
+//     }
+
+//     console.log(i);
+// }
+
+
+// // for in (object)
+// {
+// let a = {ame:"sonali",
+//    age:25
+//    
+// };
+
+// for (let key in a) {
+// console.log(key,user[key]);
+// }
+// }
+
+// for of loop (Array, )
+// {
+// let a=["hii",1,3,6,8]
+// for (let index of a){
+//     console.log(index)
+// }
+// }
+// {
+// let a=7
+// for(a=1; a<=9; a++){
+//     console.log(a)
+
+// }
+// }
+
+
 {
-let c=null;
-let d=null;
-console.log(c??"1")
-console.log(d??"1")
+let a = 5
+let b=1
+for(let i=1;i<=a;i++){
+    b=b*i
 }
+ console.log(b)
 
-let a = null;
-let b = null;
-
-c = a;
-d = b;
-
-if (a == b) {
-    console.log("both are equal");
-}
-else if (a < b) {
-    console.log("a is greater than b");
-}
-else {
-    console.log("a is less than b");
 }
