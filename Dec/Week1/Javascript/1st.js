@@ -1,6 +1,6 @@
 // console.log("hello world")
 
-// const { CloudSnow } = require("lucide-react");
+
 
 // // var a=12
 // // var a=34   redeclare assign and intialization
@@ -271,13 +271,13 @@ switch(A){
 //     console.log(index)
 // }
 // }
-// {
-// let a=7
-// for(a=1; a<=9; a++){
-//     console.log(a)
+{
+let  num = 5;
 
-// }
-// }
+for (let i = 1; i <= 10; i++) {
+    console.log(num + " x " + i + " = " + (num * i));
+}
+}
 
 
 {
