@@ -1,0 +1,190 @@
+import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import bg from "../assets/image.png";
+
+const input =
+  "mb-4 mt-2 h-[46px] w-full rounded-xl bg-white px-4 text-sm outline-none focus:ring-2 focus:ring-[#55A51C]";
+
+export default function Login({ onSwitch }) {
+  const [form, setForm] = useState({
+    email: "",
+    password: "",
+  });
+
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+
+  const change = (e) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    try {
+      const res = await fetch("http://127.0.0.1:8000/api/login/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: form.email.trim(),
+          password: form.password,
+        }),
+      });
+
+      const data = await res.json();
+
+      console.log("Login response:", JSON.stringify(data, null, 2));
+
+      if (!res.ok || !data.status) {
+        setError(data.message || "Invalid email or password.");
+        return;
+      }
+
+      if (data.token) {
+        localStorage.setItem("token", data.token);
+      }
+
+      alert(`Welcome ${data.username || form.email}!`);
+
+      setForm({
+        email: "",
+        password: "",
+      });
+
+      setShowPassword(false);
+    } catch (err) {
+      console.error("Login error:", err);
+      setError("Server not reachable. Please start Django server.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="flex min-h-screen w-full justify-center overflow-auto">
+      <main
+        className="mx-auto flex h-[764px] w-[1200px] shrink-0 flex-row items-start justify-between gap-8 rounded-[28px] bg-cover bg-left-bottom p-[50px]"
+        style={{ backgroundImage: `url(${bg})` }}
+      >
+        {/* Left Section */}
+
+        <div className="shrink-0 self-start text-[#FFF2E8]">
+          <h2 className="font-serif text-3xl font-bold">
+            Sprout
+          </h2>
+
+          <h1 className="mt-24 text-[56px] font-extrabold leading-[60px]">
+            Every big thing
+            <br />
+            starts small
+          </h1>
+
+          <p className="mt-6 text-xl">
+            Log in and continue growing.
+          </p>
+        </div>
+
+        {/* Login Form */}
+
+        <form
+          onSubmit={submit}
+          className="w-[446px] shrink-0 rounded-[28px] bg-[#FFF2E8] px-12 py-12 text-[#3B2A14] shadow-2xl"
+        >
+          <h2 className="mb-10 text-center text-3xl font-semibold">
+            Log in to your account
+          </h2>
+
+          {/* Email */}
+
+          <label className="text-xs font-semibold">
+            Email address
+
+            <input
+              className={input}
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              value={form.email}
+              onChange={change}
+              autoComplete="email"
+              required
+            />
+          </label>
+
+          {/* Password */}
+
+          <label className="text-xs font-semibold">
+            Password
+
+            <div className="relative mb-4 mt-2">
+              <input
+                className="h-[46px] w-full rounded-xl bg-white px-4 pr-12 text-sm outline-none focus:ring-2 focus:ring-[#55A51C]"
+                type={showPassword ? "text" : "password"}
+                name="password"
+                placeholder="Enter your password"
+                value={form.password}
+                onChange={change}
+                autoComplete="current-password"
+                required
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 transition hover:text-[#55A51C]"
+                aria-label={
+                  showPassword ? "Hide password" : "Show password"
+                }
+              >
+                {showPassword ? (
+                  <EyeOff size={20} />
+                ) : (
+                  <Eye size={20} />
+                )}
+              </button>
+            </div>
+          </label>
+
+          {/* Error Message */}
+
+          {error && (
+            <p className="mb-3 whitespace-pre-line text-sm text-red-600">
+              {error}
+            </p>
+          )}
+
+          {/* Login Button */}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="mt-6 h-[47px] w-full rounded-xl bg-[#55A51C] font-semibold text-white transition hover:bg-[#438716] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {loading ? "Logging in..." : "Log in"}
+          </button>
+
+          {/* Register Link */}
+
+          <p className="mt-6 text-center text-xs">
+            Don't have an account?{" "}
+            <button
+              type="button"
+              onClick={onSwitch}
+              className="font-bold text-[#55A51C]"
+            >
+              Sign up
+            </button>
+          </p>
+        </form>
+      </main>
+    </div>
+  );
+}
