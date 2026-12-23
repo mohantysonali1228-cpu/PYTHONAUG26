@@ -23,5 +23,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', welcome),
     path('api/',include('accounts.urls')),
+    
 
 ]
