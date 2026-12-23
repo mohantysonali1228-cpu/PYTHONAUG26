@@ -159,3 +159,60 @@ def get_artists(request):
         "data": serializer.data
 
     }, status=status.HTTP_200_OK)
+
+
+
+# EDIT
+@api_view(['PUT'])
+def edit_artist(request, id):
+
+    try:
+        artist = Artist.objects.get(id=id)
+
+    except Artist.DoesNotExist:
+        return Response({
+            "message": "Artist not found",
+            "status": False
+        }, status=status.HTTP_404_NOT_FOUND)
+
+    serializer = ArtistSerializer(
+        artist,
+        data=request.data,
+        partial=True
+    )
+
+    if serializer.is_valid():
+        serializer.save()
+
+        return Response({
+            "message": "Artist updated successfully",
+            "status": True,
+            "data": serializer.data
+        }, status=status.HTTP_200_OK)
+
+    return Response({
+        "message": "Artist update failed",
+        "status": False,
+        "errors": serializer.errors
+    }, status=status.HTTP_400_BAD_REQUEST)
+
+
+# DELETE 
+@api_view(['DELETE'])
+def delete_artist(request, id):
+
+    try:
+        artist = Artist.objects.get(id=id)
+
+    except Artist.DoesNotExist:
+        return Response({
+            "message": "Artist not found",
+            "status": False
+        }, status=status.HTTP_404_NOT_FOUND)
+
+    artist.delete()
+
+    return Response({
+        "message": "Artist deleted successfully",
+        "status": True
+    }, status=status.HTTP_200_OK)
