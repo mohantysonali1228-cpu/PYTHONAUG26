@@ -413,13 +413,11 @@ console.log( fact);
 // }
 
 const sum = (a) => {
-    let total = 0;
-
+    let result = 0;
     for (let i = 1; i <= a; i++) {
-        total = total + i;
+        result = result + i;
     }
-
-    return total;
+     return result;
 };
 
 console.log(sum(8));
