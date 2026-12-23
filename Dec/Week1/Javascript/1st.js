@@ -280,12 +280,146 @@ for (let i = 1; i <= 10; i++) {
 }
 
 
-{
-let a = 5
-let b=1
-for(let i=1;i<=a;i++){
-    b=b*i
-}
- console.log(b)
+// {
+// let a = 5
+// let b=1
+// for(let i=1;i<=a;i++){
+//     b=b*i
+// }
+//  console.log(b)
 
+// }
+
+// Print numbers from 1 to 10
+
+// for (let i = 1; i <= 10; i++) {
+//     console.log(i);
+// }
+
+// Print numbers from 10 to 1
+
+// for (let i = 10; i >= 1; i--) {
+//     console.log(i);
+// }
+
+// Print even numbers from 1 to 20
+
+// for (let i = 1; i <= 20; i++) {
+//     if (i % 2 === 0) {
+//         console.log(i);
+//     }
+// }
+
+// Print odd numbers from 1 to 20
+// for (let i = 1; i <= 20; i++) {
+//     if (i % 2 !== 0) {
+//         console.log(i);
+//     }
+// }
+
+// Multiplication table
+// let n = 5;
+
+// for (let i = 1; i <= 10; i++) {
+//     console.log(`${n} x ${i} = ${n * i}`);
+// }
+
+// Sum of numbers from 1 to 10
+// let sum = 0;
+
+// for (let i = 1; i <= 10; i++) {
+//     sum = sum + i;
+// }
+
+// console.log("Sum =", sum);
+
+
+
+
+// Factorial of a number
+let n = 5;
+let fact = 1;
+
+for (let i = 1; i <= n; i++) {
+    fact = fact * i;
 }
+
+console.log( fact);
+
+// Reverse a number
+
+
+// function a(){
+//     console.log("hii")
+// }
+// a()
+// {
+//  const a = function a(){
+//     console.log("hii")
+// }
+// a()
+// }
+// {
+//  const a = ()=>{
+//     console.log("hii")
+// }
+// a()
+// }
+
+// {
+//  const a = (a,b)=>{
+//     console.log(a+b)
+// }
+// a(2,4)
+// a(6,8)
+// a(6,9)
+// }
+
+
+
+// const Name=(Myname ="sonali") =>{
+//     console.log(Myname)
+// }
+// Name()
+// Name("sonali")
+
+
+// const square=(a)=>{
+//         return a*a
+// }
+// let result=square(7)
+// console.log(result)
+
+
+// function sum(a, b) {
+//     return a + b;
+// }
+
+// let result = sum(10, 20);
+
+// console.log(result);
+
+
+// const square=(a)=>{
+//         return a*a
+// }
+// let result=square(7)
+// console.log(result)
+
+// function sum (a,b){
+//     return a+b;
+// let result=sum(8,7)
+//     console.log(result)
+// }
+
+const sum = (a) => {
+    let total = 0;
+
+    for (let i = 1; i <= a; i++) {
+        total = total + i;
+    }
+
+    return total;
+};
+
+console.log(sum(8));
