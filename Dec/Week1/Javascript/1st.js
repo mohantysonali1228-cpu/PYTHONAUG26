@@ -412,14 +412,95 @@
 //     console.log(result)
 // }
 
-const sum = (a) => {
-    let result = 0;
-    for (let i = 1; i <= a; i++) {
-        result = result + i;
-    }
-     return result;
+// const sum = (a) => {
+//     let result = 0;
+//     for (let i = 1; i <= a; i++) {
+//         result = result + i;
+//     }
+//      return result;
+// };
+
+// console.log(sum(8));
+
+
+// const greet=(name,callback) => {
+//     console.log("hii",name)
+//     callback()
+// }
+// const greet2=()=>{
+//     console.log("bye",a)
+// }
+// greet("sundari")
+
+// callback function
+
+// const greet = (name, callback) => {
+//     console.log("hii", name)
+//     callback("sundara")
+// }
+
+// const greet2 = (a) => {
+//     console.log("bye",a)
+// }
+
+// greet("sundari", greet2)
+
+
+
+const mul = (a) => {
+    return (b) => {
+        return a * b;
+    };
 };
 
-console.log(sum(8));
+const double = mul(5);
+console.log(double(4));
+
+(()=>{
+    console.log("sonali")
+})()
 
 
+// Anonoumous function (without  function name )
+
+// setTimeout(() =>{
+//     console.log("hii")
+
+// },5000);
+
+
+
+
+// const greet = (a,b,callback1,callback2) => {
+//     console.log("addition", name)
+//     callback1(a+b)
+//     callback2(a*b)
+// }
+
+// const greet2 = (a) => {
+//     console.log("add",c,d)
+// }
+// const greet3 =(b) =>{
+//     console.log("mul ",a,b)
+
+// }
+// greet("", greet2,greet3)
+
+
+
+const greet = (a, b, callback1, callback2) => {
+    console.log("Numbers:", a, b);
+
+    callback1(a + b);
+    callback2(a * b);
+}
+
+const greet2 = (result) => {
+    console.log("Addition:", result);
+}
+
+const greet3 = (result) => {
+    console.log("Multiplication:", result);
+}
+
+greet(10, 20, greet2, greet3);
