@@ -101,12 +101,12 @@
 // console.log(obj3);
 
 
-function a(c,v,...b){
-    console.log(b)
-    console.log(c)
-    console.log(b)
-}
-a(1,2,3,4)
+// function a(c,v,...b){
+//     console.log(b)
+//     console.log(c)
+//     console.log(b)
+// }
+// a(1,2,3,4)
 
 
 // let age=18
@@ -124,33 +124,33 @@ a(1,2,3,4)
 //    console.log("not allowed") 
 // }
 
-let age = 22;
-let marks = 75;
+// let age = 22;
+// let marks = 75;
 
-if (age >= 18) {
-    console.log("You are eligible");
+// if (age >= 18) {
+//     console.log("You are eligible");
 
-    if (marks >= 60) {
-        console.log("You passed with good marks");
-    } else {
-        console.log("You passed");
-    }
-} else {
-    console.log("You are not eligible");
-}
+//     if (marks >= 60) {
+//         console.log("You passed with good marks");
+//     } else {
+//         console.log("You passed");
+//     }
+// } else {
+//     console.log("You are not eligible");
+// }
 
-let A=5
-switch(A){
-    case 1:
-        console.log("hii")
-        break;
-    case 2 :
-        console.log("byy")
-        break;
-    default:
-    console.log("!!!!!!!!!!!!")
-    break;    
-}
+// let A=5
+// switch(A){
+//     case 1:
+//         console.log("hii")
+//         break;
+//     case 2 :
+//         console.log("byy")
+//         break;
+//     default:
+//     console.log("!!!!!!!!!!!!")
+//     break;    
+// }
 
 // let num = -5;
 
@@ -271,13 +271,13 @@ switch(A){
 //     console.log(index)
 // }
 // }
-{
-let  num = 5;
+// {
+// let  num = 5;
 
-for (let i = 1; i <= 10; i++) {
-    console.log(num + " x " + i + " = " + (num * i));
-}
-}
+// for (let i = 1; i <= 10; i++) {
+//     console.log(num + " x " + i + " = " + (num * i));
+// }
+// }
 
 
 // {
@@ -337,14 +337,14 @@ for (let i = 1; i <= 10; i++) {
 
 
 // Factorial of a number
-let n = 5;
-let fact = 1;
+// let n = 5;
+// let fact = 1;
 
-for (let i = 1; i <= n; i++) {
-    fact = fact * i;
-}
+// for (let i = 1; i <= n; i++) {
+//     fact = fact * i;
+// }
 
-console.log( fact);
+// console.log( fact);
 
 // Reverse a number
 
@@ -421,3 +421,5 @@ const sum = (a) => {
 };
 
 console.log(sum(8));
+
+
