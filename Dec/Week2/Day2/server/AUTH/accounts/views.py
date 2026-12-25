@@ -1,4 +1,5 @@
 from django.contrib.auth.models import User
+from django.shortcuts import render
 from django.contrib.auth import authenticate
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -144,4 +145,4 @@ def update_user_profile(request,user_id):
 
 
 
-    return Response(user_id)
+    return Response("Profile updated successfully")
