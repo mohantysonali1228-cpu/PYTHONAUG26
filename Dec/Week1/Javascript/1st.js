@@ -495,12 +495,12 @@ const greet = (a, b, callback1, callback2) => {
     callback2(a * b);
 }
 
-const greet2 = (result) => {
-    console.log("Addition:", result);
+const greet2 = (c) => {
+    console.log("Addition:", c);
 }
 
-const greet3 = (result) => {
-    console.log("Multiplication:", result);
+const greet3 = (d) => {
+    console.log("Multiplication:", d);
 }
 
 greet(10, 20, greet2, greet3);

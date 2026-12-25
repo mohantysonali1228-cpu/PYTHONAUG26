@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import bg from "../assets/image.png";
@@ -25,7 +26,6 @@ export default function Register({ onSwitch }) {
 
   const submit = async (e) => {
     e.preventDefault();
-
     setError("");
     setLoading(true);
 
@@ -47,10 +47,7 @@ export default function Register({ onSwitch }) {
 
       const data = await response.json().catch(() => ({}));
 
-      console.log(
-        "FULL BACKEND RESPONSE:",
-        JSON.stringify(data, null, 2)
-      );
+      console.log("FULL BACKEND RESPONSE:", data);
 
       if (!response.ok) {
         let errorMessage = "Registration failed.";
@@ -75,7 +72,6 @@ export default function Register({ onSwitch }) {
         return;
       }
 
-      // Save authentication token
       if (data.token) {
         localStorage.setItem("token", data.token);
       }
@@ -109,11 +105,12 @@ export default function Register({ onSwitch }) {
   };
 
   return (
-    <div className="flex min-h-screen w-full justify-center overflow-auto">
-      <main
-        className="mx-auto flex h-[764px] w-[1200px] shrink-0 flex-row items-start justify-between gap-8 rounded-[28px] bg-cover bg-left-bottom p-[50px]"
-        style={{ backgroundImage: `url(${bg})` }}
-      >
+    <div
+      className="min-h-screen w-full bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: `url(${bg})` }}
+    >
+      <main className="mx-auto flex min-h-screen w-full max-w-[1400px] flex-row items-start justify-between gap-8 px-[5%] py-[50px]">
+
         {/* Left Section */}
 
         <div className="shrink-0 self-start text-[#FFF2E8]">
@@ -176,7 +173,7 @@ export default function Register({ onSwitch }) {
             />
           </label>
 
-          {/* Password with Eye Icon */}
+          {/* Password */}
 
           <label className="text-xs font-semibold">
             Password
@@ -242,6 +239,7 @@ export default function Register({ onSwitch }) {
             </button>
           </p>
         </form>
+
       </main>
     </div>
   );

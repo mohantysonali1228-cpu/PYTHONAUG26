@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import bg from "../assets/image.png";
@@ -7,7 +8,7 @@ const input =
 
 export default function Login({ onSwitch }) {
   const [form, setForm] = useState({
-    email: "",
+    username: "",
     password: "",
   });
 
@@ -34,17 +35,17 @@ export default function Login({ onSwitch }) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          email: form.email.trim(),
+          username: form.username.trim(),
           password: form.password,
         }),
       });
 
       const data = await res.json();
 
-      console.log("Login response:", JSON.stringify(data, null, 2));
+      console.log("Login response:", data);
 
       if (!res.ok || !data.status) {
-        setError(data.message || "Invalid email or password.");
+        setError(data.message || "Invalid username or password.");
         return;
       }
 
@@ -52,14 +53,20 @@ export default function Login({ onSwitch }) {
         localStorage.setItem("token", data.token);
       }
 
-      alert(`Welcome ${data.username || form.email}!`);
+      const username =
+        data.username ||
+        data.user?.username ||
+        form.username;
+
+      alert(`Welcome ${username}!`);
 
       setForm({
-        email: "",
+        username: "",
         password: "",
       });
 
       setShowPassword(false);
+
     } catch (err) {
       console.error("Login error:", err);
       setError("Server not reachable. Please start Django server.");
@@ -69,11 +76,12 @@ export default function Login({ onSwitch }) {
   };
 
   return (
-    <div className="flex min-h-screen w-full justify-center overflow-auto">
-      <main
-        className="mx-auto flex h-[764px] w-[1200px] shrink-0 flex-row items-start justify-between gap-8 rounded-[28px] bg-cover bg-left-bottom p-[50px]"
-        style={{ backgroundImage: `url(${bg})` }}
-      >
+    <div
+      className="min-h-screen w-full bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: `url(${bg})` }}
+    >
+      <main className="mx-auto flex min-h-screen w-full max-w-[1400px] flex-row items-start justify-between gap-8 px-[5%] py-[50px]">
+
         {/* Left Section */}
 
         <div className="shrink-0 self-start text-[#FFF2E8]">
@@ -102,19 +110,19 @@ export default function Login({ onSwitch }) {
             Log in to your account
           </h2>
 
-          {/* Email */}
+          {/* Username */}
 
           <label className="text-xs font-semibold">
-            Email address
+            Username
 
             <input
               className={input}
-              type="email"
-              name="email"
-              placeholder="Enter your email"
-              value={form.email}
+              type="text"
+              name="username"
+              placeholder="Enter your username"
+              value={form.username}
               onChange={change}
-              autoComplete="email"
+              autoComplete="username"
               required
             />
           </label>
@@ -140,9 +148,7 @@ export default function Login({ onSwitch }) {
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 transition hover:text-[#55A51C]"
-                aria-label={
-                  showPassword ? "Hide password" : "Show password"
-                }
+                aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? (
                   <EyeOff size={20} />
@@ -153,7 +159,7 @@ export default function Login({ onSwitch }) {
             </div>
           </label>
 
-          {/* Error Message */}
+          {/* Error */}
 
           {error && (
             <p className="mb-3 whitespace-pre-line text-sm text-red-600">
@@ -184,6 +190,7 @@ export default function Login({ onSwitch }) {
             </button>
           </p>
         </form>
+
       </main>
     </div>
   );

@@ -1,17 +1,16 @@
-
-from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
-
+from django.contrib.auth import authenticate
 from rest_framework.decorators import api_view, permission_classes
-from rest_framework.response import Response
 from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 
 from .serializers import RegisterSerializer
+from.models import UseProfile
 
 
-# ================= REGISTER API =================
+# REGISTER APi
 
 @api_view(['POST'])
 @permission_classes([AllowAny])
@@ -22,11 +21,13 @@ def register(request):
     if serializer.is_valid():
         user = serializer.save()
 
-        token, _ = Token.objects.get_or_create(user=user)
+        UseProfile.objects.create(user=user)
+
+        token, created = Token.objects.get_or_create(user=user)
 
         return Response({
             'status': True,
-            'message': 'User registered successfully',
+            'message': 'Registration successful',
             'token': token.key,
             'username': user.username,
             'email': user.email
@@ -34,47 +35,38 @@ def register(request):
 
     return Response({
         'status': False,
-        'errors': serializer.errors
+        'message': serializer.errors
     }, status=status.HTTP_400_BAD_REQUEST)
 
 
-# ================= LOGIN API =================
+# LOGIN API
 
 @api_view(['POST'])
 @permission_classes([AllowAny])
 def login(request):
 
-    email = request.data.get('email', '').strip()
+    username = request.data.get('username', '').strip()
     password = request.data.get('password', '')
 
-    if not email or not password:
+    if not username or not password:
         return Response({
             'status': False,
-            'message': 'Please provide email and password'
+            'message': 'Please provide username and password'
         }, status=status.HTTP_400_BAD_REQUEST)
-
-    try:
-        user_obj = User.objects.get(email__iexact=email)
-
-    except User.DoesNotExist:
-        return Response({
-            'status': False,
-            'message': 'Invalid email or password'
-        }, status=status.HTTP_401_UNAUTHORIZED)
 
     user = authenticate(
         request,
-        username=user_obj.username,
+        username=username,
         password=password
     )
 
     if user is None:
         return Response({
             'status': False,
-            'message': 'Invalid email or password'
+            'message': 'Invalid username or password'
         }, status=status.HTTP_401_UNAUTHORIZED)
 
-    token, _ = Token.objects.get_or_create(user=user)
+    token, created = Token.objects.get_or_create(user=user)
 
     return Response({
         'status': True,
@@ -85,21 +77,27 @@ def login(request):
     }, status=status.HTTP_200_OK)
 
 
-# ================= PROFILE API =================
+# PROFILE API
 
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def profile(request):
 
+    user = request.user
+    profile = request.user.profile
+
     return Response({
         'status': True,
-        'message': 'Profile retrieved successfully',
-        'username': request.user.username,
-        'email': request.user.email
+        'message': 'Profile fetched successfully',
+        'username': user.username,
+        'email': user.email,
+        'address':profile.address,
+        'gender': profile.gender
+
     }, status=status.HTTP_200_OK)
 
 
-# ================= LOGOUT API =================
+# LOGOUT API
 
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
@@ -111,3 +109,39 @@ def logout(request):
         'status': True,
         'message': 'Logout successful'
     }, status=status.HTTP_200_OK)
+
+
+
+@api_view(['PUT'])
+@permission_classes([IsAuthenticated])
+def update_user_profile(request,user_id):
+    try:
+        user=User.objects.get(id=user_id)
+        profile=user.profile
+    except User.DoesNotExist:
+        return Response({
+            'status':False,
+            'message':'user not found'
+        })
+    except UseProfile.DoesNotExist:
+            return Response({
+                'status':False,
+                'message':'user profile not found'
+            })
+    if  request.user.id != user_id:
+         return Response({
+                        'status':False,
+                        'message':'Not allow to edit other user profile'
+                    })
+    address=request.data.get("address")
+    gender=request.data.get("gender")
+    if gender not in UseProfile.Gender.values:
+        return("Invalid Gender")
+    
+    profile.address=address
+    profile.gender=gender
+    profile.save()
+
+
+
+    return Response(user_id)
