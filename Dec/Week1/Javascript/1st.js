@@ -471,36 +471,36 @@ console.log(double(4));
 
 
 
-// const greet = (a,b,callback1,callback2) => {
-//     console.log("addition", name)
-//     callback1(a+b)
-//     callback2(a*b)
-// }
-
-// const greet2 = (a) => {
-//     console.log("add",c,d)
-// }
-// const greet3 =(b) =>{
-//     console.log("mul ",a,b)
-
-// }
-// greet("", greet2,greet3)
-
-
-
-const greet = (a, b, callback1, callback2) => {
-    console.log("Numbers:", a, b);
-
-    callback1(a + b);
-    callback2(a * b);
+const total = (a,b,callback1,callback2) => {
+    console.log("num", a,b)
+    callback1(a+b)
+    callback2(a*b)
 }
 
-const greet2 = (c) => {
-    console.log("Addition:", c);
+const add = (c) => {
+    console.log("add", c)
 }
+const sub =(d) =>{
+    console.log("mul ",d)
 
-const greet3 = (d) => {
-    console.log("Multiplication:", d);
 }
+total (20,5, add,sub)
 
-greet(10, 20, greet2, greet3);
+
+
+// const greet = (a, b, callback1, callback2) => {
+//     console.log("Numbers:", a, b);
+
+//     callback1(a + b);
+//     callback2(a * b);
+// }
+
+// const greet2 = (c) => {
+//     console.log("Addition:", c);
+// }
+
+// const greet3 = (d) => {
+//     console.log("Multiplication:", d);
+// }
+
+// greet(10, 20, greet2, greet3);
