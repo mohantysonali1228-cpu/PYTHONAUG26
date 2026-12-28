@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import bg from "../assets/image.png";
 
@@ -7,6 +8,8 @@ const input =
   "mb-4 mt-2 h-[46px] w-full rounded-xl bg-white px-4 text-sm outline-none focus:ring-2 focus:ring-[#55A51C]";
 
 export default function Register({ onSwitch }) {
+  const navigate = useNavigate();
+
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -49,21 +52,28 @@ export default function Register({ onSwitch }) {
 
       console.log("FULL BACKEND RESPONSE:", data);
 
-      if (!response.ok) {
+      if (!response.ok || !data.status) {
         let errorMessage = "Registration failed.";
 
-        if (data.errors) {
-          errorMessage = Object.entries(data.errors)
-            .map(([field, messages]) => {
-              const message = Array.isArray(messages)
-                ? messages.join(", ")
-                : String(messages);
+        if (data.errors || data.message) {
+          const errors = data.errors || data.message;
 
-              return `${field}: ${message}`;
-            })
-            .join("\n");
-        } else if (data.message) {
-          errorMessage = data.message;
+          if (
+            typeof errors === "object" &&
+            !Array.isArray(errors)
+          ) {
+            errorMessage = Object.entries(errors)
+              .map(([field, messages]) => {
+                const message = Array.isArray(messages)
+                  ? messages.join(", ")
+                  : String(messages);
+
+                return `${field}: ${message}`;
+              })
+              .join("\n");
+          } else {
+            errorMessage = String(errors);
+          }
         } else if (data.detail) {
           errorMessage = data.detail;
         }
@@ -72,14 +82,11 @@ export default function Register({ onSwitch }) {
         return;
       }
 
-      if (data.token) {
-        localStorage.setItem("token", data.token);
-      }
-
+      // Registration successful
       alert(
         `Account created successfully! Welcome ${
           data.username || form.name
-        }!`
+        }! Please login now.`
       );
 
       setForm({
@@ -90,9 +97,9 @@ export default function Register({ onSwitch }) {
 
       setShowPassword(false);
 
-      if (onSwitch) {
-        onSwitch();
-      }
+      // Go to Login Page
+      navigate("/login");
+
     } catch (err) {
       console.error("Registration error:", err);
 
@@ -239,7 +246,6 @@ export default function Register({ onSwitch }) {
             </button>
           </p>
         </form>
-
       </main>
     </div>
   );

@@ -1,6 +1,7 @@
+
 from django.contrib.auth.models import User
-from django.shortcuts import render
 from django.contrib.auth import authenticate
+
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
@@ -8,10 +9,10 @@ from rest_framework import status
 from rest_framework.authtoken.models import Token
 
 from .serializers import RegisterSerializer
-from.models import UseProfile
+from .models import UseProfile
 
 
-# REGISTER APi
+# REGISTER API
 
 @api_view(['POST'])
 @permission_classes([AllowAny])
@@ -22,14 +23,15 @@ def register(request):
     if serializer.is_valid():
         user = serializer.save()
 
-        UseProfile.objects.create(user=user)
-
-        token, created = Token.objects.get_or_create(user=user)
+        UseProfile.objects.create(
+            user=user,
+            address=request.data.get('address'),
+            gender=request.data.get('gender')
+        )
 
         return Response({
             'status': True,
             'message': 'Registration successful',
-            'token': token.key,
             'username': user.username,
             'email': user.email
         }, status=status.HTTP_201_CREATED)
@@ -73,6 +75,7 @@ def login(request):
         'status': True,
         'message': 'Login successful',
         'token': token.key,
+        'user_id': user.id,
         'username': user.username,
         'email': user.email
     }, status=status.HTTP_200_OK)
@@ -85,15 +88,96 @@ def login(request):
 def profile(request):
 
     user = request.user
-    profile = request.user.profile
+
+    user_profile, created = UseProfile.objects.get_or_create(
+        user=user
+    )
 
     return Response({
         'status': True,
         'message': 'Profile fetched successfully',
+
+        'user_id': user.id,
         'username': user.username,
         'email': user.email,
-        'address':profile.address,
-        'gender': profile.gender
+
+        'gender': user_profile.gender,
+        'phone': user_profile.phone,
+        'address': user_profile.address,
+        'city': user_profile.city,
+        'district': user_profile.district,
+        'state': user_profile.state,
+        'country': user_profile.country
+
+    }, status=status.HTTP_200_OK)
+
+
+# UPDATE PROFILE API
+
+@api_view(['PUT'])
+@permission_classes([IsAuthenticated])
+def update_user_profile(request, user_id):
+
+    try:
+        user = User.objects.get(id=user_id)
+        profile = user.profile
+
+    except User.DoesNotExist:
+        return Response({
+            'status': False,
+            'message': 'User not found'
+        }, status=status.HTTP_404_NOT_FOUND)
+
+    except UseProfile.DoesNotExist:
+        return Response({
+            'status': False,
+            'message': 'User profile not found'
+        }, status=status.HTTP_404_NOT_FOUND)
+
+    # Check logged-in user
+    if request.user.id != user_id:
+        return Response({
+            'status': False,
+            'message': 'Not allowed to edit another user profile'
+        }, status=status.HTTP_403_FORBIDDEN)
+
+    # Get gender
+    gender = request.data.get('gender')
+
+    # Validate gender
+    if gender is not None and gender not in UseProfile.Gender.values:
+        return Response({
+            'status': False,
+            'message': 'Invalid gender. Select male, female or other.'
+        }, status=status.HTTP_400_BAD_REQUEST)
+
+    # Update profile fields
+    profile.gender = request.data.get('gender', profile.gender)
+    profile.phone = request.data.get('phone', profile.phone)
+    profile.address = request.data.get('address', profile.address)
+    profile.city = request.data.get('city', profile.city)
+    profile.district = request.data.get('district', profile.district)
+    profile.state = request.data.get('state', profile.state)
+    profile.country = request.data.get('country', profile.country)
+
+    # Save updated profile
+    profile.save()
+
+    return Response({
+        'status': True,
+        'message': 'Profile updated successfully',
+
+        'user_id': user.id,
+        'username': user.username,
+        'email': user.email,
+
+        'gender': profile.gender,
+        'phone': profile.phone,
+        'address': profile.address,
+        'city': profile.city,
+        'district': profile.district,
+        'state': profile.state,
+        'country': profile.country
 
     }, status=status.HTTP_200_OK)
 
@@ -110,39 +194,3 @@ def logout(request):
         'status': True,
         'message': 'Logout successful'
     }, status=status.HTTP_200_OK)
-
-
-
-@api_view(['PUT'])
-@permission_classes([IsAuthenticated])
-def update_user_profile(request,user_id):
-    try:
-        user=User.objects.get(id=user_id)
-        profile=user.profile
-    except User.DoesNotExist:
-        return Response({
-            'status':False,
-            'message':'user not found'
-        })
-    except UseProfile.DoesNotExist:
-            return Response({
-                'status':False,
-                'message':'user profile not found'
-            })
-    if  request.user.id != user_id:
-         return Response({
-                        'status':False,
-                        'message':'Not allow to edit other user profile'
-                    })
-    address=request.data.get("address")
-    gender=request.data.get("gender")
-    if gender not in UseProfile.Gender.values:
-        return("Invalid Gender")
-    
-    profile.address=address
-    profile.gender=gender
-    profile.save()
-
-
-
-    return Response("Profile updated successfully")

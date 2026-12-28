@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import bg from "../assets/image.png";
 
@@ -7,6 +8,8 @@ const input =
   "mb-4 mt-2 h-[46px] w-full rounded-xl bg-white px-4 text-sm outline-none focus:ring-2 focus:ring-[#55A51C]";
 
 export default function Login({ onSwitch }) {
+  const navigate = useNavigate();
+
   const [form, setForm] = useState({
     username: "",
     password: "",
@@ -26,32 +29,48 @@ export default function Login({ onSwitch }) {
   const submit = async (e) => {
     e.preventDefault();
     setError("");
+
+    // Form validation
+    if (!form.username.trim() || !form.password) {
+      setError("Please enter username and password.");
+      return;
+    }
+
     setLoading(true);
 
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/login/", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          username: form.username.trim(),
-          password: form.password,
-        }),
-      });
+      const res = await fetch(
+        "http://127.0.0.1:8000/api/login/",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            username: form.username.trim(),
+            password: form.password,
+          }),
+        }
+      );
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
       console.log("Login response:", data);
 
       if (!res.ok || !data.status) {
-        setError(data.message || "Invalid username or password.");
+        setError(
+          data.message || "Invalid username or password."
+        );
         return;
       }
 
-      if (data.token) {
-        localStorage.setItem("token", data.token);
+      // Store Authentication Token
+      if (!data.token) {
+        setError("Authentication token not received.");
+        return;
       }
+
+      localStorage.setItem("token", data.token);
 
       const username =
         data.username ||
@@ -67,9 +86,15 @@ export default function Login({ onSwitch }) {
 
       setShowPassword(false);
 
+      // Redirect to Profile Page
+      navigate("/profile", { replace: true });
+
     } catch (err) {
       console.error("Login error:", err);
-      setError("Server not reachable. Please start Django server.");
+
+      setError(
+        "Server not reachable. Please start Django server."
+      );
     } finally {
       setLoading(false);
     }
@@ -148,7 +173,9 @@ export default function Login({ onSwitch }) {
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 transition hover:text-[#55A51C]"
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-label={
+                  showPassword ? "Hide password" : "Show password"
+                }
               >
                 {showPassword ? (
                   <EyeOff size={20} />
@@ -190,7 +217,6 @@ export default function Login({ onSwitch }) {
             </button>
           </p>
         </form>
-
       </main>
     </div>
   );
